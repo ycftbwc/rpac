@@ -1,0 +1,228 @@
+name: CI & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  test:
+    name: Test & Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+
+      - name: Check formatting
+        run: |
+          unfmt="$(gofmt -l .)"
+          if [ -n "$unfmt" ]; then
+            echo "Files need gofmt:"
+            echo "$unfmt"
+            exit 1
+          fi
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: go test
+        run: go test -v -race -count=1 ./...
+
+      - name: Validate install.sh
+        run: |
+          sh -n install.sh
+          shellcheck install.sh
+
+  build:
+    name: Cross-Compile (10 targets)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+
+      - name: Build static binaries
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          set -eu
+          VER="${GITHUB_REF_NAME:-dev}"
+          mkdir -p dist stage
+          targets="
+          linux/amd64/
+          linux/arm64/
+          linux/arm/7
+          linux/386/
+          linux/riscv64/
+          darwin/amd64/
+          darwin/arm64/
+          freebsd/amd64/
+          openbsd/amd64/
+          netbsd/amd64/
+          "
+          for entry in $targets; do
+            os="${entry%%/*}"
+            rest="${entry#*/}"
+            arch="${rest%%/*}"
+            goarm="${rest#*/}"
+            label="$arch"
+            if [ "$arch" = "arm" ] && [ -n "$goarm" ]; then
+              label="armv${goarm}"
+            fi
+            out="stage/rpac-${os}-${label}"
+            mkdir -p "$out"
+            echo "Building ${os}/${label}..."
+            if [ -n "$goarm" ]; then
+              GOOS="$os" GOARCH="$arch" GOARM="$goarm" go build -trimpath -ldflags "-s -w -X main.Version=${VER}" -o "$out/rpac" ./cmd/rpac
+            else
+              GOOS="$os" GOARCH="$arch" go build -trimpath -ldflags "-s -w -X main.Version=${VER}" -o "$out/rpac" ./cmd/rpac
+            fi
+            cp LICENSE README.md "$out/"
+            tar -C "$out" -czf "dist/rpac-${os}-${label}.tar.gz" rpac LICENSE README.md
+          done
+          (cd dist && sha256sum rpac-*.tar.gz > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rpac-dist
+          path: dist/
+
+  e2e-distros:
+    name: E2E (6 Distros + Hooks + Shims + install.sh)
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: rpac-dist
+          path: dist
+
+      - name: Extract linux-amd64 binary
+        run: |
+          mkdir -p bin
+          tar -xzf dist/rpac-linux-amd64.tar.gz -C bin
+          chmod 755 bin/rpac
+
+      - name: E2E Arch Linux (pacman)
+        run: |
+          docker run --rm -v "$PWD/bin/rpac:/usr/local/bin/rpac:ro" archlinux:latest bash -ec '
+            set -euo pipefail
+            test "$(rpac detect --json | grep "\"target\"" | cut -d\" -f4)" = "pacman"
+            out="$(rpac translate -- apt install -y build-essential libssl-dev)"
+            echo "$out"
+            echo "$out" | grep -q "pacman -S --noconfirm base-devel openssl"
+            rpac setup --shell bash
+            bash -ic "source ~/.bashrc; ! command -v apt >/dev/null 2>&1"
+            bash -ic "source ~/.bashrc; apt list --installed" > /tmp/arch-pkgs
+            head -n 5 /tmp/arch-pkgs
+            test -s /tmp/arch-pkgs
+          '
+
+      - name: E2E Debian Bookworm (apt)
+        run: |
+          docker run --rm -v "$PWD/bin/rpac:/usr/local/bin/rpac:ro" debian:bookworm-slim bash -ec '
+            set -euo pipefail
+            test "$(rpac detect --json | grep "\"target\"" | cut -d\" -f4)" = "apt"
+            out1="$(rpac translate -- pacman -Syu)"
+            echo "$out1"
+            echo "$out1" | grep -q "apt update"
+            echo "$out1" | grep -q "apt upgrade"
+            out2="$(rpac translate -- pacman -S base-devel openssl)"
+            echo "$out2"
+            echo "$out2" | grep -q "apt install build-essential libssl-dev"
+            rpac exec -- pacman -Q > /tmp/deb-pkgs
+            head -n 5 /tmp/deb-pkgs
+            test -s /tmp/deb-pkgs
+          '
+
+      - name: E2E Fedora (dnf5)
+        run: |
+          docker run --rm -v "$PWD/bin/rpac:/usr/local/bin/rpac:ro" fedora:latest bash -ec '
+            set -euo pipefail
+            test "$(rpac detect --json | grep "\"target\"" | cut -d\" -f4)" = "dnf5"
+            out1="$(rpac translate -- apt install -y build-essential libssl-dev)"
+            echo "$out1"
+            echo "$out1" | grep -q "dnf5 install -y @development-tools openssl-devel"
+            out2="$(rpac translate -- apt list --installed)"
+            echo "$out2"
+            echo "$out2" | grep -q "dnf5 list --installed"
+          '
+
+      - name: E2E Rocky Linux 9 (dnf4)
+        run: |
+          docker run --rm -v "$PWD/bin/rpac:/usr/local/bin/rpac:ro" rockylinux:9 bash -ec '
+            set -euo pipefail
+            test "$(rpac detect --json | grep "\"target\"" | cut -d\" -f4)" = "dnf"
+            out="$(rpac translate -- apt list --installed)"
+            echo "$out"
+            echo "$out" | grep -q "dnf list installed"
+          '
+
+      - name: E2E Alpine Linux (apk + musl + shims + install.sh)
+        run: |
+          python3 -m http.server 18080 --directory dist >/tmp/http.log 2>&1 &
+          HTTP_PID=$!
+          trap 'kill "$HTTP_PID" 2>/dev/null || true' EXIT
+          docker run --rm --network host \
+            -v "$PWD/bin/rpac:/usr/local/bin/rpac:ro" \
+            -v "$PWD/install.sh:/tmp/install.sh:ro" \
+            alpine:latest sh -ec '
+              set -eu
+              test "$(rpac detect --json | grep "\"target\"" | cut -d\" -f4)" = "apk"
+              out="$(rpac translate -- apt install -y build-essential libssl-dev)"
+              echo "$out"
+              echo "$out" | grep -q "apk add build-base openssl-dev"
+              rpac shims enable --dir /tmp/rpac-shims
+              test ! -e /tmp/rpac-shims/apk
+              test -L /tmp/rpac-shims/pacman
+              /tmp/rpac-shims/pacman -Q > /tmp/alpine-pkgs
+              head -n 5 /tmp/alpine-pkgs
+              test -s /tmp/alpine-pkgs
+              RPAC_DOWNLOAD_BASE=http://127.0.0.1:18080 RPAC_INSTALL_DIR=/tmp/inst sh /tmp/install.sh --no-setup
+              /tmp/inst/rpac version
+            '
+
+      - name: E2E openSUSE Tumbleweed (zypper)
+        run: |
+          docker run --rm -v "$PWD/bin/rpac:/usr/local/bin/rpac:ro" opensuse/tumbleweed bash -ec '
+            set -euo pipefail
+            test "$(rpac detect --json | grep "\"target\"" | cut -d\" -f4)" = "zypper"
+            out1="$(rpac translate -- apt install -y libssl-dev)"
+            echo "$out1"
+            echo "$out1" | grep -q "zypper --non-interactive install libopenssl-devel"
+            out2="$(rpac translate -- pacman -Syu)"
+            echo "$out2"
+            echo "$out2" | grep -Eq "zypper (update|dup)"
+          '
+
+  release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test, build, e2e-distros]
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: rpac-dist
+          path: dist
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

@@ -1,0 +1,269 @@
+debian	arch	fedora	suse	alpine	void	gentoo	brew	freebsd
+# Build tools & compilers
+build-essential	base-devel	@development-tools	patterns-devel-base-devel_basis	build-base	base-devel	@system	@skip:install Xcode Command Line Tools (xcode-select --install)	gmake+gcc
+gcc	gcc	gcc	gcc	gcc	gcc	sys-devel/gcc	gcc	gcc
+g++	gcc	gcc-c++	gcc-c++	g++	gcc	sys-devel/gcc	gcc	gcc
+clang	clang	clang	clang	clang	clang	llvm-core/clang	llvm	llvm
+llvm	llvm	llvm	llvm	llvm	llvm	llvm-core/llvm	llvm	llvm
+lldb	lldb	lldb	lldb	lldb	lldb	llvm-core/lldb	llvm	llvm
+gdb	gdb	gdb	gdb	gdb	gdb	dev-debug/gdb	gdb	gdb
+make	make	make	make	make	make	dev-build/make	make	gmake
+cmake	cmake	cmake	cmake	cmake	cmake	dev-build/cmake	cmake	cmake
+ninja-build	ninja	ninja-build	ninja	ninja	ninja	dev-build/ninja	ninja	ninja
+meson	meson	meson	meson	meson	meson	dev-build/meson	meson	meson
+pkg-config	pkgconf	pkgconf-pkg-config	pkgconf-pkg-config	pkgconf	pkg-config	dev-util/pkgconf	pkg-config	pkgconf
+autoconf	autoconf	autoconf	autoconf	autoconf	autoconf	dev-build/autoconf	autoconf	autoconf
+automake	automake	automake	automake	automake	automake	dev-build/automake	automake	automake
+libtool	libtool	libtool	libtool	libtool	libtool	dev-build/libtool	libtool	libtool
+bison	bison	bison	bison	bison	bison	sys-devel/bison	bison	bison
+flex	flex	flex	flex	flex	flex	sys-devel/flex	flex	flex
+gettext	gettext	gettext	gettext-tools	gettext	gettext	sys-devel/gettext	gettext	gettext
+nasm	nasm	nasm	nasm	nasm	nasm	dev-lang/nasm	nasm	nasm
+yasm	yasm	yasm	yasm	yasm	yasm	dev-lang/yasm	yasm	yasm
+ccache	ccache	ccache	ccache	ccache	ccache	dev-util/ccache	ccache	ccache
+strace	strace	strace	strace	strace	strace	dev-debug/strace	@skip:Linux-only (use dtruss on macOS)	truss
+valgrind	valgrind	valgrind	valgrind	valgrind	valgrind	dev-debug/valgrind	@skip:not supported on modern macOS	valgrind
+linux-headers-generic	linux-headers	kernel-devel	kernel-default-devel	linux-headers	linux-headers	sys-kernel/linux-headers	@skip:Linux kernel headers not needed on macOS	@skip:Linux kernel headers not needed on FreeBSD
+# Languages & runtimes
+python3	python	python3	python3	python3	python3	dev-lang/python	python	python3
+python3-pip	python-pip	python3-pip	python3-pip	py3-pip	python3-pip	dev-python/pip	@skip:bundled with Homebrew python	py311-pip
+python3-venv	@skip:built into Arch python package	python3	python3	@skip:built into Alpine python3 package	@skip:built into Void python3 package	@skip:built into Gentoo python package	@skip:built into Homebrew python	@skip:built into FreeBSD python3
+python3-dev	python	python3-devel	python3-devel	python3-dev	python3-devel	dev-lang/python	python	python3
+python3-setuptools	python-setuptools	python3-setuptools	python3-setuptools	py3-setuptools	python3-setuptools	dev-python/setuptools	@skip:bundled with Homebrew python	py311-setuptools
+python3-wheel	python-wheel	python3-wheel	python3-wheel	py3-wheel	python3-wheel	dev-python/wheel	@skip:bundled with Homebrew python	py311-wheel
+python3-numpy	python-numpy	python3-numpy	python3-numpy	py3-numpy	python3-numpy	dev-python/numpy	numpy	py311-numpy
+python3-requests	python-requests	python3-requests	python3-requests	py3-requests	python3-requests	dev-python/requests	@skip:use pip or virtualenv on macOS	py311-requests
+python3-pytest	python-pytest	python3-pytest	python3-pytest	py3-pytest	python3-pytest	dev-python/pytest	@skip:use pip or virtualenv on macOS	py311-pytest
+python3-yaml	python-yaml	python3-pyyaml	python3-PyYAML	py3-yaml	python3-yaml	dev-python/pyyaml	@skip:use pip or virtualenv on macOS	py311-yaml
+python-is-python3	@skip:python is already python3 on Arch	python-unversioned-command	@skip:not needed on openSUSE	@skip:not needed on Alpine	@skip:not needed on Void	@skip:not needed on Gentoo	@skip:not needed on macOS	@skip:not needed on FreeBSD
+golang-go	go	golang	go	go	go	dev-lang/go	go	go
+rustc	rust	rust	rust	rust	rust	dev-lang/rust	rust	rust
+cargo	rust	cargo	cargo	cargo	cargo	dev-lang/rust	rust	rust
+nodejs	nodejs	nodejs	nodejs-default	nodejs	nodejs	net-libs/nodejs	node	node
+npm	npm	npm	npm-default	npm	nodejs	net-libs/nodejs	node	npm
+yarn	yarn	yarnpkg	yarn	yarn	yarn	sys-apps/yarn	yarn	yarn
+default-jdk	jdk-openjdk	java-latest-openjdk-devel	java-21-openjdk-devel	openjdk21	openjdk	virtual/jdk	openjdk	openjdk21
+default-jre	jre-openjdk	java-latest-openjdk	java-21-openjdk	openjdk21-jre	openjdk-jre	virtual/jre	openjdk	openjdk21
+ruby-dev	ruby	ruby-devel	ruby-devel	ruby-dev	ruby-devel	dev-lang/ruby	ruby	ruby
+php-cli	php	php-cli	php8	php	php	dev-lang/php	php	php83
+perl	perl	perl	perl	perl	perl	dev-lang/perl	perl	perl
+lua5.4	lua	lua	lua54	lua5.4	lua54	dev-lang/lua	lua	lua54
+liblua5.4-dev	lua	lua-devel	lua54-devel	lua5.4-dev	lua54-devel	dev-lang/lua	lua	lua54
+dotnet-sdk-8.0	dotnet-sdk	dotnet-sdk-8.0	dotnet-sdk-8.0	dotnet8-sdk	@skip:not packaged in Void repos	dev-dotnet/dotnet-sdk-bin	dotnet	dotnet
+# Common C/C++ development libraries
+libssl-dev	openssl	openssl-devel	libopenssl-devel	openssl-dev	openssl-devel	dev-libs/openssl	openssl@3	openssl
+zlib1g-dev	zlib	zlib-devel	zlib-devel	zlib-dev	zlib-devel	sys-libs/zlib	zlib	@skip:zlib is in FreeBSD base system
+libcurl4-openssl-dev	curl	libcurl-devel	libcurl-devel	curl-dev	libcurl-devel	net-misc/curl	curl	curl
+libffi-dev	libffi	libffi-devel	libffi-devel	libffi-dev	libffi-devel	dev-libs/libffi	libffi	libffi
+libxml2-dev	libxml2	libxml2-devel	libxml2-devel	libxml2-dev	libxml2-devel	dev-libs/libxml2	libxml2	libxml2
+libxslt1-dev	libxslt	libxslt-devel	libxslt-devel	libxslt-dev	libxslt-devel	dev-libs/libxslt	libxslt	libxslt
+libsqlite3-dev	sqlite	sqlite-devel	sqlite3-devel	sqlite-dev	sqlite-devel	dev-db/sqlite	sqlite	sqlite3
+libpq-dev	postgresql-libs	libpq-devel	postgresql-devel	libpq-dev	postgresql-libs-devel	dev-db/postgresql	libpq	postgresql16-client
+libmariadb-dev	mariadb-libs	mariadb-connector-c-devel	libmariadb-devel	mariadb-dev	libmariadbclient-devel	dev-db/mariadb-connector-c	mariadb-connector-c	mariadb114-client
+libyaml-dev	libyaml	libyaml-devel	libyaml-devel	yaml-dev	libyaml-devel	dev-libs/libyaml	libyaml	libyaml
+libjson-c-dev	json-c	json-c-devel	libjson-c-devel	json-c-dev	json-c-devel	dev-libs/json-c	json-c	json-c
+libjansson-dev	jansson	jansson-devel	libjansson-devel	jansson-dev	jansson-devel	dev-libs/jansson	jansson	jansson
+libncurses-dev	ncurses	ncurses-devel	ncurses-devel	ncurses-dev	ncurses-devel	sys-libs/ncurses	ncurses	@skip:ncurses is in FreeBSD base system
+libreadline-dev	readline	readline-devel	readline-devel	readline-dev	readline-devel	sys-libs/readline	readline	readline
+libbz2-dev	bzip2	bzip2-devel	libbz2-devel	bzip2-dev	bzip2-devel	app-arch/bzip2	bzip2	@skip:bzip2 is in FreeBSD base system
+liblzma-dev	xz	xz-devel	xz-devel	xz-dev	liblzma-devel	app-arch/xz-utils	xz	@skip:xz is in FreeBSD base system
+libzstd-dev	zstd	libzstd-devel	libzstd-devel	zstd-dev	libzstd-devel	app-arch/zstd	zstd	zstd
+liblz4-dev	lz4	lz4-devel	liblz4-devel	lz4-dev	liblz4-devel	app-arch/lz4	lz4	liblz4
+libpcre2-dev	pcre2	pcre2-devel	pcre2-devel	pcre2-dev	pcre2-devel	dev-libs/libpcre2	pcre2	pcre2
+libicu-dev	icu	libicu-devel	libicu-devel	icu-dev	icu-devel	dev-libs/icu	icu4c	icu
+libevent-dev	libevent	libevent-devel	libevent-devel	libevent-dev	libevent-devel	dev-libs/libevent	libevent	libevent
+libuv1-dev	libuv	libuv-devel	libuv-devel	libuv-dev	libuv-devel	dev-libs/libuv	libuv	libuv
+libprotobuf-dev	protobuf	protobuf-devel	protobuf-devel	protobuf-dev	protobuf-devel	dev-libs/protobuf	protobuf	protobuf
+libgrpc++-dev	grpc	grpc-devel	grpc-devel	grpc-dev	grpc-devel	net-libs/grpc	grpc	grpc
+libboost-all-dev	boost	boost-devel	libboost_headers-devel	boost-dev	boost-devel	dev-libs/boost	boost	boost-all
+libglib2.0-dev	glib2	glib2-devel	glib2-devel	glib-dev	glib-devel	dev-libs/glib	glib	glib
+libdbus-1-dev	dbus	dbus-devel	dbus-1-devel	dbus-dev	dbus-devel	sys-apps/dbus	dbus	dbus
+libsystemd-dev	systemd-libs	systemd-devel	systemd-devel	@skip:Alpine uses OpenRC instead of systemd	@skip:Void uses runit instead of systemd	sys-apps/systemd	@skip:Linux systemd only	@skip:Linux systemd only
+libudev-dev	systemd-libs	systemd-devel	libudev-devel	eudev-dev	eudev-libudev-devel	virtual/libudev	@skip:Linux udev only	libudev-devd
+libpam0g-dev	pam	pam-devel	pam-devel	linux-pam-dev	pam-devel	sys-libs/pam	@skip:system PAM headers on macOS	@skip:PAM is in FreeBSD base system
+libcap-dev	libcap	libcap-devel	libcap-devel	libcap-dev	libcap-devel	sys-libs/libcap	@skip:Linux capabilities only	@skip:Linux capabilities only
+libseccomp-dev	libseccomp	libseccomp-devel	libseccomp-devel	libseccomp-dev	libseccomp-devel	sys-libs/libseccomp	@skip:Linux seccomp only	@skip:Linux seccomp only
+liburing-dev	liburing	liburing-devel	liburing-devel	liburing-dev	liburing-devel	sys-libs/liburing	@skip:Linux io_uring only	@skip:Linux io_uring only
+libfuse3-dev	fuse3	fuse3-devel	fuse3-devel	fuse3-dev	fuse3-devel	sys-fs/fuse	@skip:macFUSE required on macOS	fusefs-libs3
+uuid-dev	util-linux-libs	libuuid-devel	libuuid-devel	util-linux-dev	libuuid-devel	sys-apps/util-linux	ossp-uuid	e2fsprogs-libuuid
+libsodium-dev	libsodium	libsodium-devel	libsodium-devel	libsodium-dev	libsodium-devel	dev-libs/libsodium	libsodium	libsodium
+libgmp-dev	gmp	gmp-devel	gmp-devel	gmp-dev	gmp-devel	dev-libs/gmp	gmp	gmp
+libmpfr-dev	mpfr	mpfr-devel	mpfr-devel	mpfr-dev	mpfr-devel	dev-libs/mpfr	mpfr	mpfr
+libpcap-dev	libpcap	libpcap-devel	libpcap-devel	libpcap-dev	libpcap-devel	net-libs/libpcap	libpcap	@skip:libpcap is in FreeBSD base system
+libusb-1.0-0-dev	libusb	libusb1-devel	libusb-1_0-devel	libusb-dev	libusb-devel	virtual/libusb	libusb	@skip:libusb is in FreeBSD base system
+libssh2-1-dev	libssh2	libssh2-devel	libssh2-devel	libssh2-dev	libssh2-devel	net-libs/libssh2	libssh2	libssh2
+libnghttp2-dev	libnghttp2	libnghttp2-devel	libnghttp2-devel	nghttp2-dev	nghttp2-devel	net-libs/nghttp2	libnghttp2	libnghttp2
+libexpat1-dev	expat	expat-devel	libexpat-devel	expat-dev	expat-devel	dev-libs/expat	expat	expat2
+libgdbm-dev	gdbm	gdbm-devel	gdbm-devel	gdbm-dev	gdbm-devel	sys-libs/gdbm	gdbm	gdbm
+libaio-dev	libaio	libaio-devel	libaio-devel	libaio-dev	libaio-devel	dev-libs/libaio	@skip:Linux libaio only	@skip:Linux libaio only
+libnl-3-dev	libnl	libnl3-devel	libnl3-devel	libnl3-dev	libnl3-devel	dev-libs/libnl	@skip:Linux netlink only	@skip:Linux netlink only
+libnetfilter-queue-dev	libnetfilter_queue	libnetfilter_queue-devel	libnetfilter_queue-devel	libnetfilter_queue-dev	libnetfilter_queue-devel	net-libs/libnetfilter_queue	@skip:Linux netfilter only	@skip:Linux netfilter only
+libelf-dev	libelf	elfutils-libelf-devel	libelf-devel	elfutils-dev	elfutils-devel	dev-libs/elfutils	@skip:Linux ELF tooling	libelf
+libarchive-dev	libarchive	libarchive-devel	libarchive-devel	libarchive-dev	libarchive-devel	app-arch/libarchive	libarchive	@skip:libarchive is in FreeBSD base system
+libmagic-dev	file	file-devel	file-devel	file-dev	file-devel	sys-apps/file	libmagic	@skip:libmagic is in FreeBSD base system
+libgpgme-dev	gpgme	gpgme-devel	libgpgme-devel	gpgme-dev	gpgme-devel	app-crypt/gpgme	gpgme	gpgme
+libgit2-dev	libgit2	libgit2-devel	libgit2-devel	libgit2-dev	libgit2-devel	dev-libs/libgit2	libgit2	libgit2
+# Graphics, GUI, Audio, Video
+libgtk-3-dev	gtk3	gtk3-devel	gtk3-devel	gtk+3.0-dev	gtk+3-devel	x11-libs/gtk+	gtk+3	gtk3
+libgtk-4-dev	gtk4	gtk4-devel	gtk4-devel	gtk4.0-dev	gtk4-devel	gui-libs/gtk	gtk4	gtk4
+qtbase5-dev	qt5-base	qt5-qtbase-devel	libqt5-qtbase-devel	qt5-qtbase-dev	qt5-devel	dev-qt/qtcore	qt@5	qt5-core
+qt6-base-dev	qt6-base	qt6-qtbase-devel	qt6-base-devel	qt6-qtbase-dev	qt6-base-devel	dev-qt/qtbase	qt	qt6-base
+libsdl2-dev	sdl2	SDL2-devel	libSDL2-devel	sdl2-dev	SDL2-devel	media-libs/libsdl2	sdl2	sdl2
+libglfw3-dev	glfw	glfw-devel	libglfw-devel	glfw-dev	glfw-devel	media-libs/glfw	glfw	glfw
+libwayland-dev	wayland	wayland-devel	wayland-devel	wayland-dev	wayland-devel	dev-libs/wayland	@skip:Wayland is Linux/BSD only	wayland
+libx11-dev	libx11	libX11-devel	libX11-devel	libx11-dev	libX11-devel	x11-libs/libX11	@skip:XQuartz required on macOS	libX11
+libxkbcommon-dev	libxkbcommon	libxkbcommon-devel	libxkbcommon-devel	libxkbcommon-dev	libxkbcommon-devel	x11-libs/libxkbcommon	@skip:Linux/BSD only	libxkbcommon
+libxcb1-dev	libxcb	libxcb-devel	libxcb-devel	libxcb-dev	libxcb-devel	x11-libs/libxcb	@skip:XQuartz required on macOS	libxcb
+libcairo2-dev	cairo	cairo-devel	cairo-devel	cairo-dev	cairo-devel	x11-libs/cairo	cairo	cairo
+libpango1.0-dev	pango	pango-devel	pango-devel	pango-dev	pango-devel	x11-libs/pango	pango	pango
+libharfbuzz-dev	harfbuzz	harfbuzz-devel	harfbuzz-devel	harfbuzz-dev	harfbuzz-devel	media-libs/harfbuzz	harfbuzz	harfbuzz
+libfreetype-dev	freetype2	freetype-devel	freetype2-devel	freetype-dev	freetype-devel	media-libs/freetype	freetype	freetype2
+libfontconfig1-dev	fontconfig	fontconfig-devel	fontconfig-devel	fontconfig-dev	fontconfig-devel	media-libs/fontconfig	fontconfig	fontconfig
+libpng-dev	libpng	libpng-devel	libpng16-devel	libpng-dev	libpng-devel	media-libs/libpng	libpng	png
+libjpeg-dev	libjpeg-turbo	libjpeg-turbo-devel	libjpeg62-devel	libjpeg-turbo-dev	libjpeg-turbo-devel	media-libs/libjpeg-turbo	jpeg-turbo	jpeg-turbo
+libwebp-dev	libwebp	libwebp-devel	libwebp-devel	libwebp-dev	libwebp-devel	media-libs/libwebp	webp	webp
+libtiff-dev	libtiff	libtiff-devel	libtiff-devel	tiff-dev	tiff-devel	media-libs/tiff	libtiff	tiff
+librsvg2-dev	librsvg	librsvg2-devel	librsvg-devel	librsvg-dev	librsvg-devel	gnome-base/librsvg	librsvg	librsvg2
+libvulkan-dev	vulkan-headers	vulkan-headers	vulkan-devel	vulkan-headers	vulkan-headers	dev-util/vulkan-headers	molten-vk	vulkan-headers
+libgl1-mesa-dev	mesa	mesa-libGL-devel	Mesa-libGL-devel	mesa-dev	MesaLib-devel	media-libs/mesa	@skip:OpenGL is in macOS SDK	mesa-libs
+libdrm-dev	libdrm	libdrm-devel	libdrm-devel	libdrm-dev	libdrm-devel	x11-libs/libdrm	@skip:Linux/BSD DRM only	libdrm
+libasound2-dev	alsa-lib	alsa-lib-devel	alsa-devel	alsa-lib-dev	alsa-lib-devel	media-libs/alsa-lib	@skip:Linux ALSA only	alsa-lib
+libpulse-dev	libpulse	pulseaudio-libs-devel	libpulse-devel	pulseaudio-dev	pulseaudio-devel	media-libs/libpulse	@skip:Linux PulseAudio only	pulseaudio
+libpipewire-0.3-dev	pipewire	pipewire-devel	pipewire-devel	pipewire-dev	pipewire-devel	media-video/pipewire	@skip:Linux PipeWire only	pipewire
+libjack-jackd2-dev	jack2	jack-audio-connection-kit-devel	libjack-devel	jack-dev	jack-devel	virtual/jack	jack	jackit
+libopus-dev	opus	opus-devel	libopus-devel	opus-dev	opus-devel	media-libs/opus	opus	opus
+libvorbis-dev	libvorbis	libvorbis-devel	libvorbis-devel	libvorbis-dev	libvorbis-devel	media-libs/libvorbis	libvorbis	libvorbis
+libflac-dev	flac	flac-devel	flac-devel	flac-dev	flac-devel	media-libs/flac	flac	flac
+libavcodec-dev	ffmpeg	ffmpeg-free-devel	ffmpeg-devel	ffmpeg-dev	ffmpeg-devel	media-video/ffmpeg	ffmpeg	ffmpeg
+libopencv-dev	opencv	opencv-devel	opencv-devel	@skip:check community repo	libopencv-devel	media-libs/opencv	opencv	opencv
+# CLI utilities & shell tools
+git	git	git	git	git	git	dev-vcs/git	git	git
+curl	curl	curl	curl	curl	curl	net-misc/curl	curl	curl
+wget	wget	wget	wget	wget	wget	net-misc/wget	wget	wget
+vim	vim	vim-enhanced	vim	vim	vim	app-editors/vim	vim	vim
+neovim	neovim	neovim	neovim	neovim	neovim	app-editors/neovim	neovim	neovim
+nano	nano	nano	nano	nano	nano	app-editors/nano	nano	nano
+tmux	tmux	tmux	tmux	tmux	tmux	app-misc/tmux	tmux	tmux
+htop	htop	htop	htop	htop	htop	sys-process/htop	htop	htop
+btop	btop	btop	btop	btop	btop	sys-process/btop	btop	btop
+ripgrep	ripgrep	ripgrep	ripgrep	ripgrep	ripgrep	sys-apps/ripgrep	ripgrep	ripgrep
+fd-find	fd	fd-find	fd	fd	fd	sys-apps/fd	fd	fd-find
+bat	bat	bat	bat	bat	bat	sys-apps/bat	bat	bat
+fzf	fzf	fzf	fzf	fzf	fzf	app-shells/fzf	fzf	fzf
+jq	jq	jq	jq	jq	jq	app-misc/jq	jq	jq
+yq	yq	yq	yq	yq	yq	app-misc/yq	yq	py311-yq
+zoxide	zoxide	zoxide	zoxide	zoxide	zoxide	app-shells/zoxide	zoxide	zoxide
+eza	eza	eza	eza	eza	eza	sys-apps/eza	eza	eza
+tree	tree	tree	tree	tree	tree	app-text/tree	tree	tree
+zsh	zsh	zsh	zsh	zsh	zsh	app-shells/zsh	zsh	zsh
+fish	fish	fish	fish	fish	fish	app-shells/fish	fish	fish
+starship	starship	starship	starship	starship	starship	app-shells/starship	starship	starship
+fastfetch	fastfetch	fastfetch	fastfetch	fastfetch	fastfetch	app-misc/fastfetch	fastfetch	fastfetch
+p7zip-full	7zip	p7zip-plugins	7zip	7zip	7zip	app-arch/p7zip	p7zip	7-zip
+unzip	unzip	unzip	unzip	unzip	unzip	app-arch/unzip	unzip	unzip
+zip	zip	zip	zip	zip	zip	app-arch/zip	zip	zip
+xz-utils	xz	xz	xz	xz	xz	app-arch/xz-utils	xz	@skip:xz is in FreeBSD base system
+tar	tar	tar	tar	tar	tar	app-arch/tar	gnu-tar	@skip:tar is in FreeBSD base system
+rsync	rsync	rsync	rsync	rsync	rsync	net-misc/rsync	rsync	rsync
+rclone	rclone	rclone	rclone	rclone	rclone	net-misc/rclone	rclone	rclone
+gnu-sed	sed	sed	sed	sed	sed	sys-apps/sed	gnu-sed	gsed
+gawk	gawk	gawk	gawk	gawk	gawk	sys-apps/gawk	gawk	gawk
+coreutils	coreutils	coreutils	coreutils	coreutils	coreutils	sys-apps/coreutils	coreutils	coreutils
+ca-certificates	ca-certificates	ca-certificates	ca-certificates	ca-certificates	ca-certificates	app-misc/ca-certificates	ca-certificates	ca_root_nss
+gnupg	gnupg	gnupg2	gpg2	gnupg	gnupg	app-crypt/gnupg	gnupg	gnupg
+pass	pass	pass	password-store	pass	pass	app-admin/pass	pass	password-store
+age	age	age	age	age	age	app-crypt/age	age	age
+sqlite3	sqlite	sqlite	sqlite3	sqlite	sqlite	dev-db/sqlite	sqlite	sqlite3
+pandoc	pandoc	pandoc	pandoc	pandoc	pandoc	app-text/pandoc	pandoc	hs-pandoc
+ffmpeg	ffmpeg	ffmpeg-free	ffmpeg	ffmpeg	ffmpeg	media-video/ffmpeg	ffmpeg	ffmpeg
+imagemagick	imagemagick	ImageMagick	ImageMagick	imagemagick	ImageMagick	media-gfx/imagemagick	imagemagick	ImageMagick7
+yt-dlp	yt-dlp	yt-dlp	yt-dlp	yt-dlp	yt-dlp	net-misc/yt-dlp	yt-dlp	yt-dlp
+software-properties-common	@skip:Ubuntu PPA helper not used on Arch	@skip:Ubuntu PPA helper not used on Fedora	@skip:Ubuntu PPA helper not used on openSUSE	@skip:Ubuntu PPA helper not used on Alpine	@skip:Ubuntu PPA helper not used on Void	@skip:Ubuntu PPA helper not used on Gentoo	@skip:Ubuntu PPA helper not used on macOS	@skip:Ubuntu PPA helper not used on FreeBSD
+apt-transport-https	@skip:Debian legacy APT helper not needed	@skip:Debian legacy APT helper not needed	@skip:Debian legacy APT helper not needed	@skip:Debian legacy APT helper not needed	@skip:Debian legacy APT helper not needed	@skip:Debian legacy APT helper not needed	@skip:Debian legacy APT helper not needed	@skip:Debian legacy APT helper not needed
+lsb-release	lsb-release	redhat-lsb-core	lsb-release	@skip:check /etc/os-release	lsb-release	sys-apps/lsb-release	@skip:Linux only	@skip:Linux only
+man-db	man-db	man-db	man	mandoc	mdocml	sys-apps/man-db	@skip:man is built into macOS	@skip:man is built into FreeBSD
+# Networking & SSH
+openssh-client	openssh	openssh-clients	openssh-clients	openssh-client	openssh	net-misc/openssh	openssh	@skip:ssh is in FreeBSD base system
+openssh-server	openssh	openssh-server	openssh-server	openssh-server	openssh	net-misc/openssh	openssh	@skip:sshd is in FreeBSD base system
+dnsutils	bind	bind-utils	bind-utils	bind-tools	bind-utils	net-dns/bind-tools	bind	bind-tools
+netcat-openbsd	openbsd-netcat	nmap-ncat	netcat-openbsd	netcat-openbsd	openbsd-netcat	net-analyzer/openbsd-netcat	netcat	@skip:nc is in FreeBSD base system
+nmap	nmap	nmap	nmap	nmap	nmap	net-analyzer/nmap	nmap	nmap
+iproute2	iproute2	iproute	iproute2	iproute2	iproute2	sys-apps/iproute2	iproute2mac	@skip:Linux iproute2 only (use ifconfig/route)
+iputils-ping	iputils	iputils	iputils	iputils	iputils	net-misc/iputils	@skip:ping is built into macOS	@skip:ping is in FreeBSD base system
+net-tools	net-tools	net-tools	net-tools	net-tools	net-tools	sys-apps/net-tools	@skip:ifconfig is built into macOS	@skip:ifconfig is in FreeBSD base system
+traceroute	traceroute	traceroute	traceroute	traceroute	traceroute	net-analyzer/traceroute	@skip:traceroute is built into macOS	@skip:traceroute is in FreeBSD base system
+tcpdump	tcpdump	tcpdump	tcpdump	tcpdump	tcpdump	net-analyzer/tcpdump	tcpdump	@skip:tcpdump is in FreeBSD base system
+iperf3	iperf3	iperf3	iperf3	iperf3	iperf3	net-misc/iperf	iperf3	iperf3
+mtr	mtr	mtr	mtr	mtr	mtr	net-analyzer/mtr	mtr	mtr
+socat	socat	socat	socat	socat	socat	net-misc/socat	socat	socat
+proxychains4	proxychains-ng	proxychains-ng	proxychains-ng	proxychains-ng	proxychains-ng	net-misc/proxychains	proxychains-ng	proxychains-ng
+smbclient	smbclient	samba-client	samba-client	samba-client	samba	net-fs/samba	samba	samba416
+wireshark-common	wireshark-cli	wireshark-cli	wireshark	tshark	wireshark-cli	net-analyzer/wireshark	wireshark	wireshark
+tshark	wireshark-cli	wireshark-cli	wireshark	tshark	wireshark-cli	net-analyzer/wireshark	wireshark	wireshark
+wireguard-tools	wireguard-tools	wireguard-tools	wireguard-tools	wireguard-tools	wireguard-tools	net-vpn/wireguard-tools	wireguard-tools	wireguard-tools
+openvpn	openvpn	openvpn	openvpn	openvpn	openvpn	net-vpn/openvpn	openvpn	openvpn
+nftables	nftables	nftables	nftables	nftables	nftables	net-firewall/nftables	@skip:Linux nftables only	@skip:Linux nftables only (use pf)
+iptables	iptables	iptables-nft	iptables	iptables	iptables	net-firewall/iptables	@skip:Linux iptables only	@skip:Linux iptables only (use pf)
+ufw	ufw	ufw	ufw	ufw	ufw	net-firewall/ufw	@skip:Linux ufw only	@skip:Linux ufw only
+fail2ban	fail2ban	fail2ban	fail2ban	fail2ban	fail2ban	net-analyzer/fail2ban	@skip:Linux fail2ban only	py311-fail2ban
+# Servers, databases, containers, virtualization
+nginx	nginx	nginx	nginx	nginx	nginx	www-servers/nginx	nginx	nginx
+apache2	apache	httpd	apache2	apache2	apache	www-servers/apache	httpd	apache24
+caddy	caddy	caddy	caddy	caddy	caddy	www-servers/caddy	caddy	caddy
+docker.io	docker	docker-ce	docker	docker	docker	app-containers/docker	docker	@skip:Docker Engine requires Linux
+docker-compose-plugin	docker-compose	docker-compose-plugin	docker-compose	docker-cli-compose	docker-compose	app-containers/docker-compose	docker-compose	docker-compose
+podman	podman	podman	podman	podman	podman	app-containers/podman	podman	podman
+redis-server	redis	redis	redis	redis	redis	dev-db/redis	redis	redis
+mariadb-server	mariadb	mariadb-server	mariadb	mariadb	mariadb	dev-db/mariadb	mariadb	mariadb114-server
+postgresql	postgresql	postgresql-server	postgresql-server	postgresql	postgresql	dev-db/postgresql	postgresql@16	postgresql16-server
+qemu-system-x86	qemu-system-x86	qemu-system-x86	qemu-x86	qemu-system-x86_64	qemu	app-emulation/qemu	qemu	qemu
+libvirt-daemon-system	libvirt	libvirt	libvirt	libvirt-daemon	libvirt	app-emulation/libvirt	libvirt	libvirt
+virt-manager	virt-manager	virt-manager	virt-manager	virt-manager	virt-manager	app-emulation/virt-manager	@skip:Linux GUI tool	virt-manager
+ansible	ansible	ansible	ansible	ansible	ansible	app-admin/ansible	ansible	ansible
+terraform	terraform	terraform	terraform	terraform	terraform	app-emulation/terraform	terraform	terraform
+# Desktop, system & fonts
+network-manager	networkmanager	NetworkManager	NetworkManager	networkmanager	NetworkManager	net-misc/networkmanager	@skip:Linux NetworkManager only	@skip:Linux NetworkManager only
+chromium-browser	chromium	chromium	chromium	chromium	chromium	www-client/chromium	chromium	chromium
+firefox	firefox	firefox	MozillaFirefox	firefox	firefox	www-client/firefox	firefox	firefox
+vlc	vlc	vlc	vlc	vlc	vlc	media-video/vlc	vlc	vlc
+mpv	mpv	mpv	mpv	mpv	mpv	media-video/mpv	mpv	mpv
+wl-clipboard	wl-clipboard	wl-clipboard	wl-clipboard	wl-clipboard	wl-clipboard	gui-apps/wl-clipboard	@skip:Wayland only	wl-clipboard
+xclip	xclip	xclip	xclip	xclip	xclip	x11-misc/xclip	@skip:X11 only	xclip
+xsel	xsel	xsel	xsel	xsel	xsel	x11-misc/xsel	@skip:X11 only	xsel
+fonts-noto	noto-fonts	google-noto-sans-fonts	noto-sans-fonts	font-noto	noto-fonts-ttf	media-fonts/noto	font-noto-sans	noto
+fonts-liberation	ttf-liberation	liberation-fonts	liberation-fonts	font-liberation	liberation-fonts-ttf	media-fonts/liberation-fonts	font-liberation	liberation-fonts-ttf
+fonts-dejavu	ttf-dejavu	dejavu-sans-fonts	dejavu-fonts	font-dejavu	dejavu-fonts-ttf	media-fonts/dejavu	font-dejavu	dejavu
+alacritty	alacritty	alacritty	alacritty	alacritty	alacritty	x11-terms/alacritty	alacritty	alacritty
+kitty	kitty	kitty	kitty	kitty	kitty	x11-terms/kitty	kitty	kitty
+foot	foot	foot	foot	foot	foot	gui-apps/foot	@skip:Wayland only	foot
+libreoffice	libreoffice-fresh	libreoffice	libreoffice	libreoffice	libreoffice	app-office/libreoffice	libreoffice	libreoffice
+gimp	gimp	gimp	gimp	gimp	gimp	media-gfx/gimp	gimp	gimp
+inkscape	inkscape	inkscape	inkscape	inkscape	inkscape	media-gfx/inkscape	inkscape	inkscape
+obs-studio	obs-studio	obs-studio	obs-studio	obs-studio	obs-studio	media-video/obs-studio	obs	obs-studio
+keepassxc	keepassxc	keepassxc	keepassxc	keepassxc	keepassxc	app-admin/keepassxc	keepassxc	keepassxc
+syncthing	syncthing	syncthing	syncthing	syncthing	syncthing	net-p2p/syncthing	syncthing	syncthing
+cron	cronie	cronie	cron	dcron	cronie	sys-process/cronie	@skip:launchd/cron built into macOS	@skip:cron is in FreeBSD base system
+sudo	sudo	sudo	sudo	sudo	sudo	app-admin/sudo	@skip:sudo is built into macOS	sudo
+doas	opendoas	opendoas	opendoas	doas	opendoas	app-admin/doas	@skip:Linux/BSD only	doas
+shellcheck	shellcheck	ShellCheck	ShellCheck	shellcheck	shellcheck	dev-util/shellcheck	shellcheck	hs-shellcheck
+shfmt	shfmt	shfmt	shfmt	shfmt	shfmt	dev-util/shfmt	shfmt	shfmt
+direnv	direnv	direnv	direnv	direnv	direnv	app-admin/direnv	direnv	direnv
+# Filesystem & hardware tools
+lsof	lsof	lsof	lsof	lsof	lsof	sys-process/lsof	lsof	lsof
+pciutils	pciutils	pciutils	pciutils	pciutils	pciutils	sys-apps/pciutils	@skip:Linux lspci only	pciutils
+usbutils	usbutils	usbutils	usbutils	usbutils	usbutils	sys-apps/usbutils	@skip:Linux lsusb only	@skip:usbconfig is in FreeBSD base system
+smartmontools	smartmontools	smartmontools	smartmontools	smartmontools	smartmontools	sys-apps/smartmontools	smartmontools	smartmontools
+lm-sensors	lm_sensors	lm_sensors	sensors	lm-sensors	lm_sensors	sys-apps/lm-sensors	@skip:Linux hwmon only	@skip:Linux hwmon only
+nvme-cli	nvme-cli	nvme-cli	nvme-cli	nvme-cli	nvme-cli	sys-apps/nvme-cli	@skip:Linux nvme-cli only	@skip:nvmecontrol is in FreeBSD base system
+e2fsprogs	e2fsprogs	e2fsprogs	e2fsprogs	e2fsprogs	e2fsprogs	sys-fs/e2fsprogs	e2fsprogs	e2fsprogs
+btrfs-progs	btrfs-progs	btrfs-progs	btrfsprogs	btrfs-progs	btrfs-progs	sys-fs/btrfs-progs	@skip:Linux btrfs only	@skip:Linux btrfs only
+dosfstools	dosfstools	dosfstools	dosfstools	dosfstools	dosfstools	sys-fs/dosfstools	dosfstools	dosfstools
+parted	parted	parted	parted	parted	parted	sys-block/parted	@skip:Linux parted only	@skip:gpart is in FreeBSD base system
+squashfs-tools	squashfs-tools	squashfs-tools	squashfs	squashfs-tools	squashfs-tools	sys-fs/squashfs-tools	squashfs	squashfs-tools
+fuse3	fuse3	fuse3	fuse3	fuse3	fuse3	sys-fs/fuse	@skip:macFUSE required on macOS	fusefs-libs3
+ntfs-3g	ntfs-3g	ntfs-3g	ntfs-3g	ntfs-3g	ntfs-3g	sys-fs/ntfs3g	@skip:macFUSE required on macOS	fusefs-ntfs
+bluez	bluez	bluez	bluez	bluez	bluez	net-wireless/bluez	@skip:Linux BlueZ only	@skip:FreeBSD uses bthidd
+pipewire	pipewire	pipewire	pipewire	pipewire	pipewire	media-video/pipewire	@skip:Linux PipeWire only	pipewire
+wireplumber	wireplumber	wireplumber	wireplumber	wireplumber	wireplumber	media-video/wireplumber	@skip:Linux WirePlumber only	wireplumber
+powertop	powertop	powertop	powertop	powertop	powertop	sys-power/powertop	@skip:Linux powertop only	@skip:Linux powertop only
+acpi	acpi	acpi	acpi	acpi	acpi	sys-power/acpi	@skip:Linux acpi only	@skip:acpiconf is in FreeBSD base system
