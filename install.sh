@@ -217,6 +217,7 @@ case ":${PATH}:" in
   *":${INSTALL_DIR}:"*) ;;
   *)
     printf '[rpac] note: add %s to your PATH:\n' "$INSTALL_DIR"
+    # shellcheck disable=SC2016
     printf '  export PATH="%s:$PATH"\n' "$INSTALL_DIR"
     ;;
 esac
